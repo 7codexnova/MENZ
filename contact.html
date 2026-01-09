@@ -9,36 +9,48 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <div class="brand-mark">AT</div>
-        <div class="brand-text">
-          <span class="brand-top">DAGBESTEDING</span>
-          <span class="brand-name">MENZ</span>
-          <span class="brand-sub">met hart voor migrante ouderen</span>
-        </div>
+      <a class="brand" href="index.html" aria-label="Dagbesteding Menz">
+        <img src="images/logo.png" alt="Dagbesteding MENZ logo" class="brand-mark">
       </a>
-      <nav class="main-nav" aria-label="Hoofdmenu">
-        <button class="nav-toggle" aria-expanded="false" aria-controls="navlist">Menu</button>
-      <ul id="navlist">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="waarom.html">Waarom MENZ</a></li>
-        <li><a href="activiteiten.html">Activiteiten</a></li>
-        <li><a href="vervoer.html">Vervoer</a></li>
-       <li><a href="mantelzorg.html">Mantelzorg</a></li>
-        <li><a href="een-kijkje-bij-ons.html">Kijkje</a></li>
-        <li><a href="werken.html">Werken bij ons</a></li>
-        <li><a href="nieuws.html">Nieuws</a></li>
-        <li><a href="contact.html" class="active">Contact</a></li>
+<nav class="main-nav" aria-label="Hoofdmenu">
+  <ul id="navlist">
+    <li><a href="index.html">Home</a></li>
+
+    <li class="has-submenu">
+      <a href="waarom.html">Waarom MENZ</a>
+      <ul class="submenu">
+        <li><a href="missie-visie.html">Missie & Visie</a></li>
+        <li><a href="team.html">Ons Team</a></li>
+        <li><a href="partners.html">Partners & Samenwerkingen</a></li>
+        <li><a href="kwaliteit.html">Kwaliteit & Vertrouwen</a></li>
       </ul>
-      </nav>
+    </li>
+
+    <li class="has-submenu">
+      <a href="activiteiten.html">Activiteiten</a>
+      <ul class="submenu">
+        <li><a href="dagprogramma.html">Dagprogramma</a></li>
+        <li><a href="vervoer.html">Vervoer</a></li>
+        <li><a href="mantelzorg.html">Mantelzorg</a></li>
+      </ul>
+    </li>
+
+    <li><a href="een-kijkje-bij-ons.html">Kijkje</a></li>
+    <li><a href="werken.html">Werken bij ons</a></li>
+    <li><a href="nieuws.html">Nieuws</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
     </div>
+    <div class="header-wave" aria-hidden="true"></div>
   </header>
 
 <p style="margin-bottom:1rem;">&nbsp;</p> <!-- voegt visuele ruimte toe -->
 
   <main class="container">
     <h1>Contact</h1>
-    <p class="lead">Heeft u vragen of wilt u zich aanmelden? Vul onderstaand formulier in en wij nemen zo snel mogelijk contact op.</p>
+    <p class="lead">Heeft u vragen, wilt u zich aanmelden of solliciteren? Vul het onderstaande formulier in en wij nemen zo snel mogelijk contact met u op.</p>
 
     <!-- Feedback bericht -->
     <p id="form-feedback" style="font-weight:700;"></p>
@@ -84,7 +96,7 @@
           </div>
           <div class="contact-card">
             <h3>Openingstijden</h3>
-            <p><em>...</em></p>
+            <p>Maandag t/m vrijdag van 10:00 tot 15:30 uur</p>
           </div>
         </div>
       </div>

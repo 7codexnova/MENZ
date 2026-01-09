@@ -3,9 +3,9 @@
    Kleuren hier aanpassen:
    ------------------------------------------------------------------- */
 :root{
-  --brand-brown: #7a5233;   /* bruin/goudtint poster */
+  --brand-brown: #7a5233;
   --brand-brown-dark:#5e3f26;
-  --brand-blue:  #2680a8;   /* blauw poster */
+  --brand-blue:  #2680a8;
   --brand-blue-dark:#1f6e91;
   --ink: #24303a;
   --muted:#6b7a86;
@@ -33,16 +33,16 @@ h3{font-size:1.15rem; font-weight:700}
 p{margin:.25rem 0 1rem}
 .lead{font-size:1.05rem;color:var(--muted)}
 
+/* Video container */
 .video-container {
   position: relative;
-  padding-bottom: 56.25%; /* 16:9 verhouding */
+  padding-bottom: 56.25%;
   height: 0;
   overflow: hidden;
   width: 100%;
   border-radius: 1rem;
   box-shadow: 0 12px 30px rgba(0,0,0,0.08);
 }
-
 .video-container iframe {
   position: absolute;
   top:0;
@@ -53,18 +53,20 @@ p{margin:.25rem 0 1rem}
   border-radius:1rem;
 }
 
+/* Kijkje foto's */
 .kijkje-photo {
   width: 100%;
-  height: 200px;        /* gelijke hoogte voor alle foto's */
-  object-fit: cover;    /* vult het vak zonder uitrekken */
-  border-radius: 1rem;  /* afgeronde hoeken passend bij cards */
-  box-shadow: 0 12px 30px rgba(0,0,0,0.08); /* lichte schaduw */
+  height: 200px;
+  object-fit: cover;
+  border-radius: 1rem;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
 }
 
+/* Buttons */
 .btn-bordered {
   display: inline-block;
   padding: 0.8rem 1.2rem;
-  border: 2px solid var(--brand-blue); /* past bij de blauwe accenten */
+  border: 2px solid var(--brand-blue);
   border-radius: 0.8rem;
   background-color: transparent;
   color: var(--brand-blue);
@@ -73,13 +75,10 @@ p{margin:.25rem 0 1rem}
   transition: all 0.3s ease;
   cursor: pointer;
 }
-
 .btn-bordered:hover {
   background-color: var(--brand-blue);
   color: #fff;
 }
-
-
 .btn{
   display:inline-block; padding:.8rem 1.1rem; border-radius:.8rem;
   text-decoration:none; font-weight:800; border:0; cursor:pointer;
@@ -98,24 +97,120 @@ p{margin:.25rem 0 1rem}
 .brand-mark{
   width:60px;
   height:auto;
-  border-radius:0;
-  background:none;
   display:block; 
 }
-
-.brand-text{display:grid}
-.brand-top{font-size:.7rem; letter-spacing:.08em; color:var(--muted)}
-.brand-name{font-size:1.2rem; font-weight:900}
-.brand-sub{font-size:.75rem; color:var(--muted)}
-
-.main-nav ul{list-style:none;display:flex;gap:1rem;padding:0;margin:0}
-.main-nav a{color:var(--ink); text-decoration:none; font-weight:700}
-.main-nav a:hover{color:var(--brand-blue)}
-.nav-toggle{display:none}
-
 .header-wave{
   height:18px;
   background: radial-gradient(180% 60% at 50% 0%, var(--brand-blue) 0, transparent 60%);
+}
+
+/* verberg standaard submenu */
+/* horizontaal hoofdmenu */
+.main-nav ul {
+  list-style: none;
+  display: flex;            /* zet items naast elkaar */
+  gap: 1.5rem;              /* ruimte tussen menu-items */
+  margin: 0;
+  padding: 0;
+}
+
+/* hoofdmenu links */
+.main-nav li {
+  position: relative;
+}
+
+/* hoofdlinks */
+.main-nav > ul > li > a {
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 0.5rem 0;
+  display: inline-block;
+}
+
+.main-nav > ul > li > a:hover {
+  color: var(--brand-blue);
+}
+
+/* submenu stijl */
+.main-nav ul ul {
+  display: none;
+  position: absolute;
+  top: 100%;         /* direct onder hoofdmenu */
+  left: 0;
+  background: #fff;
+  padding: 0.5rem 0;
+  margin: 0;
+  list-style: none;
+  min-width: 200px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* submenu links */
+.main-nav ul ul li {
+  display: block;
+}
+
+.main-nav ul ul a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.main-nav ul ul a:hover {
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+/* hover gedrag */
+.main-nav li:hover > ul {
+  display: block;
+}
+
+.has-submenu > a::after {
+  content: " ▼";          /* kies hier het pijltje */
+  font-size: 0.9em;
+  margin-left: 0.3rem;
+  color: var(--brand-blue); /* merk-kleur */
+}
+
+.has-submenu[aria-expanded="true"] > a::after {
+  content: " ▲";          /* pijltje verandert als open */
+  color: var(--brand-blue-dark); /* donkerder blauw voor open */
+}
+
+/* Submenu standaard verbergen */
+.submenu {
+  display: none; 
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  list-style: none;
+  padding: 0.5rem 0;
+  margin: 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+/* Toon submenu bij hover (desktop) */
+@media(min-width:901px){
+  .has-submenu:hover .submenu {
+    display: block;
+  }
+}
+
+/* Links in submenu */
+.submenu a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.submenu a:hover {
+  background: var(--brand-blue);
+  color: #fff;
 }
 
 /* Hero */
@@ -133,36 +228,32 @@ p{margin:.25rem 0 1rem}
   box-shadow: 0 12px 30px rgba(0,0,0,.08);
 }
 
+/* Features full-width */
 .features.full-width {
-  background: var(--paper); /* grijsvlak zoals bij de andere features */
-  width: 100vw; /* volledige breedte van het scherm */
-  margin-left: calc(-50vw + 50%); /* zorgt dat het echt van rand tot rand loopt */
+  background: var(--paper);
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
   padding: 3rem 0;
 }
 
-.AltBlock .cards .card img {
-  height: 200px; /* pas aan zodat het past bij de andere cards */
+/* Cards */
+.AltBlock .cards .card img,
+.card-img {
+  height: 200px;
   object-fit: cover;
 }
-
-
-/* Features */
 .features{padding:3rem 0; background:var(--paper)}
 .checklist{margin:0;padding-left:1.2rem}
 .checklist li{margin:.4rem 0}
 .grid-2{display:grid;grid-template-columns:1fr 1fr; gap:2rem}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr); gap:1.2rem}
 .cards .card{
-  background:#f0f6fb;;border-radius:1rem;padding:1.1rem;border:1px solid rgba(0,0,0,.06);
+  background:#f0f6fb;
+  border-radius:1rem;
+  padding:1.1rem;
+  border:1px solid rgba(0,0,0,.06);
   box-shadow:0 8px 20px rgba(0,0,0,.04);
 }
-
-.card-img {
-  width: 100%;        /* vult de breedte van het card blok */
-  height: 200px;      /* stel een vaste hoogte in zodat alle afbeeldingen even hoog zijn */
-  object-fit: cover;  /* behoudt aspect ratio en vult het kader netjes */
-}
-
 
 /* Mid blocks */
 #vervoer, #mantelzorg{padding:3rem 0}
@@ -187,7 +278,6 @@ input:focus, textarea:focus{ box-shadow:0 0 0 4px var(--ring) }
 .feedback{margin:.8rem 0 0; font-weight:700}
 .consent{margin:.8rem 0 1rem; font-weight:600}
 
-
 .contact-details{
   display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.2rem
 }
@@ -204,12 +294,18 @@ input:focus, textarea:focus{ box-shadow:0 0 0 4px var(--ring) }
   .grid-2{grid-template-columns:1fr}
   .grid-3{grid-template-columns:1fr}
   .contact-details{grid-template-columns:1fr}
-  .main-nav ul{display:none}
-  .nav-toggle{display:inline-flex;align-items:center;gap:.5rem;
-    background:#fff;border:1px solid #d9e3ea;border-radius:.7rem;
-    padding:.45rem .7rem;font-weight:800;cursor:pointer}
-  .main-nav[ data-open="true"] ul{display:flex;flex-direction:column;gap:.6rem;margin-top:.8rem}
+  .main-nav ul{display:none; flex-direction:column; gap:.6rem;}
+  .nav-toggle{
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:#fff; border:1px solid #d9e3ea; border-radius:.7rem;
+    padding:.45rem .7rem; font-weight:800; cursor:pointer
+  }
+  .main-nav[data-open="true"] ul{display:flex}
+  .has-submenu .submenu{position:relative; top:0; left:0; box-shadow:none;}
+  .has-submenu[data-open="true"] .submenu{display:block;}
 }
+
+/* Mantelzorg */
 .mantelzorg-section .block {
   display: flex;
   flex-direction: row;
@@ -219,10 +315,8 @@ input:focus, textarea:focus{ box-shadow:0 0 0 4px var(--ring) }
   border-radius: 1rem;
   box-shadow: 0 6px 15px rgba(0,0,0,0.05);
 }
-
 .mantelzorg-section .block.left-img { flex-direction: row; }
 .mantelzorg-section .block.right-img { flex-direction: row-reverse; }
-
 .mantelzorg-section .photo-placeholder {
   width: 180px;
   min-height: 120px;
@@ -231,8 +325,6 @@ input:focus, textarea:focus{ box-shadow:0 0 0 4px var(--ring) }
   background-position: center;
   flex-shrink: 0;
 }
-
-/* Responsive: stapel onder elkaar op mobiel */
 @media (max-width:900px) {
   .mantelzorg-section .block {
     flex-direction: column !important;
@@ -243,4 +335,3 @@ input:focus, textarea:focus{ box-shadow:0 0 0 4px var(--ring) }
     min-height: 150px;
   }
 }
-

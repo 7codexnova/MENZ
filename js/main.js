@@ -26,3 +26,12 @@
     }
   }
 })();
+
+document.querySelectorAll('.has-submenu > a').forEach(link => {
+  link.addEventListener('click', function(e){
+    e.preventDefault(); // voorkomt directe navigatie
+    const parent = link.parentElement;
+    const expanded = parent.getAttribute('aria-expanded') === 'true';
+    parent.setAttribute('aria-expanded', !expanded);
+  });
+});
