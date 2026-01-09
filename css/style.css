@@ -101,7 +101,7 @@ p{margin:.25rem 0 1rem}
 }
 .header-wave{
   height:18px;
-  background: radial-gradient(180% 60% at 50% 0%, var(--brand-blue) 0, transparent 60%);
+  background: radial-gradient( 180% 60% at 50% 100%, var(--brand-blue) 0, transparent 60%);
 }
 
 /* verberg standaard submenu */
@@ -284,8 +284,16 @@ input:focus, textarea:focus{ box-shadow:0 0 0 4px var(--ring) }
 .contact-card{background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:1rem; padding:1rem}
 
 /* Footer */
-.site-footer{padding:1.2rem 0; background:#0f151a; color:#cdd6dd;margin-top:2rem}
-.site-footer a{color:#cdd6dd;text-decoration:none;margin-right:1rem}
+.site-footer{
+  padding:1.2rem 0;
+  background:
+    radial-gradient(180% 16% at 50% 0%, var(--brand-blue) 0, transparent 60%),
+    #ffffff; /* footer-achtergrond */
+  color:#24303a;
+  margin-top:2rem;
+}
+
+.site-footer a{color:#24303a;text-decoration:none;margin-right:1rem}
 .foot-inner{display:flex;align-items:center;justify-content:space-between}
 
 /* Responsief */
